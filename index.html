@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6b442d">
+  <title>USTED Smart Attendance | Student Attendance</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">US</span><span>USTED <span>Smart Attendance</span></span></a>
+    <a class="text-link" href="admin.html">Administrator</a>
+  </header>
+
+  <main class="student-shell">
+    <section class="welcome">
+      <div class="eyebrow">STUDENT CHECK-IN</div>
+      <h1>Attendance made<br><em>simple.</em></h1>
+      <p>Scan your lecturer's session QR code with your phone camera, then complete the form below.</p>
+      <div class="steps">
+        <div><b>01</b><span>Scan the QR code</span></div>
+        <div><b>02</b><span>Enter your details</span></div>
+        <div><b>03</b><span>Confirm attendance</span></div>
+      </div>
+    </section>
+
+    <section class="panel attendance-panel">
+      <div id="session-state" class="session-state">
+        <span class="status-dot"></span>
+        <span id="session-label">No lecture session selected</span>
+      </div>
+      <div id="session-details" class="session-details hidden"></div>
+      <form id="attendance-form">
+        <label for="student-name">Full name</label>
+        <input id="student-name" name="name" autocomplete="name" placeholder="Enter your full name" required maxlength="100">
+        <label for="index-number">Index number</label>
+        <input id="index-number" name="index" autocomplete="off" placeholder="Enter your index number" required maxlength="40">
+        <p class="helper">Use the same name and index number each time you attend.</p>
+        <button class="btn btn-primary full" id="submit-attendance" type="submit" disabled>Submit attendance <span>→</span></button>
+      </form>
+      <div id="feedback" class="feedback hidden" role="status"></div>
+      <div class="privacy-note"><span>🔒</span> Your attendance details are used to maintain the class register.</div>
+    </section>
+  </main>
+
+  <footer>USTED Smart Attendance <span>•</span> QR-based attendance management</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
