@@ -285,7 +285,7 @@
       $("duration").value = "120";
 
       await loadDashboard();
-      await renderQr(data);
+      renderQr(data);
 
     } catch (error) {
       console.error("Session creation error:", error);
@@ -293,14 +293,13 @@
     }
   });
 
-  // GENERATE QR CODE USING QRCODE.JS
+  // GENERATE QR CODE
   function renderQr(session) {
     try {
       selectedSession = session;
 
       const QRCodeLibrary = window.QRCode;
 
-      // Check whether the QR library loaded correctly
       if (typeof QRCodeLibrary !== "function") {
         throw new Error(
           "The QR Code library could not load. Check your internet connection and reload the dashboard."
@@ -313,13 +312,15 @@
         throw new Error("QR display area was not found in admin.html.");
       }
 
-      // Build the student attendance link
-      const basePath = location.pathname.replace(/admin\.html$/, "");
+      // IMPORTANT FIX:
+      // Always direct students to the homepage, never /admin.
+      const studentUrl = new URL("/", location.origin);
 
-      latestLink =
-        `${location.origin}${basePath}?session=${encodeURIComponent(session.id)}&token=${encodeURIComponent(session.token)}`;
+      studentUrl.searchParams.set("session", session.id);
+      studentUrl.searchParams.set("token", session.token);
 
-      // Display QR section
+      latestLink = studentUrl.toString();
+
       $("qr-placeholder").classList.add("hidden");
       $("qr-result").classList.remove("hidden");
 
@@ -329,10 +330,8 @@
       $("qr-expiry").textContent =
         `Valid until ${new Date(session.expires_at).toLocaleString()}`;
 
-      // Remove any previous QR code
       container.innerHTML = "";
 
-      // Generate QR code
       new QRCodeLibrary(container, {
         text: latestLink,
         width: 240,
@@ -343,6 +342,8 @@
       });
 
       hide("create-feedback");
+
+      console.log("Student attendance link:", latestLink);
 
     } catch (error) {
       console.error("QR generation error:", error);
