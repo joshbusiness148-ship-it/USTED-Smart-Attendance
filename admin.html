@@ -9,11 +9,14 @@
 
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Supabase library -->
+  <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- QR Code library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.4/qrcode.min.js"></script>
+  <!-- QR Code library, with a backup CDN -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+    onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';">
+  </script>
 </head>
 
 <body class="admin-body">
@@ -44,10 +47,12 @@
         <p class="muted">Use your administrator email and password.</p>
 
         <label for="email">Email address</label>
-        <input id="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+        <input id="email" type="email" autocomplete="username"
+          placeholder="admin@example.com" required>
 
         <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <input id="password" type="password" autocomplete="current-password"
+          placeholder="Your password" required>
 
         <button class="btn btn-primary full" type="submit">
           Sign in <span>→</span>
@@ -103,17 +108,22 @@
           <form id="session-form">
 
             <label for="class-name">Class / programme</label>
-            <input id="class-name" placeholder="e.g. Cybersecurity and Digital Forensics (CSDF)" required maxlength="150">
+            <input id="class-name"
+              placeholder="e.g. Cybersecurity and Digital Forensics (CSDF)"
+              required maxlength="150">
 
             <div class="two-col">
               <div>
                 <label for="lecturer-name">Lecturer name</label>
-                <input id="lecturer-name" placeholder="e.g. Mr. Mensah" required maxlength="100">
+                <input id="lecturer-name" placeholder="e.g. Mr. Mensah"
+                  required maxlength="100">
               </div>
 
               <div>
                 <label for="topic">Lecture topic <small>(optional)</small></label>
-                <input id="topic" placeholder="e.g. Introduction to Cybersecurity" maxlength="150">
+                <input id="topic"
+                  placeholder="e.g. Introduction to Cybersecurity"
+                  maxlength="150">
               </div>
             </div>
 
@@ -154,14 +164,20 @@
           </div>
 
           <div id="qr-result" class="hidden">
-            <canvas id="qr-canvas"></canvas>
+
+            <!-- QRCode.js generates the QR code inside this div -->
+            <div id="qr-canvas"></div>
 
             <div id="qr-session-title" class="qr-title"></div>
             <div id="qr-expiry" class="muted small"></div>
 
             <div class="qr-actions">
-              <button id="download-qr" class="btn btn-primary">Download QR</button>
-              <button id="copy-link" class="btn btn-outline">Copy link</button>
+              <button id="download-qr" class="btn btn-primary" type="button">
+                Download QR
+              </button>
+              <button id="copy-link" class="btn btn-outline" type="button">
+                Copy link
+              </button>
             </div>
 
             <p class="helper">
@@ -210,7 +226,9 @@
             <h2 id="records-title">Attendance records</h2>
           </div>
 
-          <button id="export-btn" class="btn btn-outline">Export CSV ↓</button>
+          <button id="export-btn" class="btn btn-outline" type="button">
+            Export CSV ↓
+          </button>
         </div>
 
         <div class="table-wrap">
@@ -235,10 +253,10 @@
     USTED Smart Attendance <span>•</span> Administrator dashboard
   </footer>
 
-  <!-- Load application configuration -->
+  <!-- Application configuration -->
   <script src="config.js"></script>
 
-  <!-- Load admin application LAST -->
+  <!-- Admin application must load after the QR library -->
   <script src="admin.js"></script>
 
 </body>
